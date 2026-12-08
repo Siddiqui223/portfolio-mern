@@ -3,17 +3,49 @@ import './Contact.css';
 
 const Contact = () => {
   return (
-    <section className="section contact-section" id="contact">
+    <section className="section contact" id="contact" aria-labelledby="contact-heading">
       <div className="container">
-        <div className="contact-card animate-fade-in">
-          <h2 className="contact-title">Stop Losing Customers to a Bad Website</h2>
-          <p className="contact-subtitle">
-            Your competitors are already online. Let's make sure you look better and sell more. Get a free quote today.
+        <p className="section-label">Contact</p>
+
+        <div className="contact-inner">
+          <h2 className="section-heading contact-heading" id="contact-heading">
+            Have something interesting in mind? Let&rsquo;s talk.
+          </h2>
+          <p className="section-intro contact-intro">
+            Whether it&rsquo;s a project, a collaboration, or just a hello
+            &mdash; my inbox is open.
           </p>
-          <div className="contact-actions">
-            <a href="mailto:saima.sidd223@gmail.com?subject=Request for responsive frontend website" className="btn btn-primary btn-glow">Get a Quote</a>
+
+          <a className="contact-email" href="mailto:saima.sidd223@gmail.com">
+            saima.sidd223@gmail.com
+          </a>
+
+          <div className="contact-socials" aria-label="Social links">
+            <a
+              className="text-link"
+              href="https://github.com/Siddiqui223"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+            <a
+              className="text-link"
+              href="https://www.linkedin.com/in/saima223/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a
+              className="text-link"
+              href="https://x.com/_saima223"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              X / Twitter
+            </a>
           </div>
-          <p className="contact-footer-note">No obligation. Just expert advice on how to grow your business.</p>
         </div>
       </div>
     </section>

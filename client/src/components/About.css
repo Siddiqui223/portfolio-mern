@@ -1,0 +1,70 @@
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 1.02rem;
+  line-height: 1.9;
+  color: var(--ink-muted);
+  margin-bottom: 20px;
+  max-width: 640px;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+.about-side {
+  padding-top: 8px;
+}
+
+.about-block {
+  margin-bottom: 40px;
+}
+
+.about-block:last-child {
+  margin-bottom: 0;
+}
+
+.about-block-title {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.skill-item {
+  font-size: 0.95rem;
+  color: var(--ink);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-block-text {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--ink-muted);
+  max-width: 320px;
+}
+
+@media (max-width: 860px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .about-block-text {
+    max-width: 100%;
+  }
+}

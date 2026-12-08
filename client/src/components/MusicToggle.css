@@ -1,0 +1,33 @@
+.music-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.music-toggle-btn:hover {
+  color: var(--ink);
+}
+
+.music-toggle-btn.playing {
+  color: var(--accent);
+}
+
+.music-toggle-btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.music-icon {
+  flex-shrink: 0;
+}
+
+.music-label {
+  letter-spacing: 0.01em;
+}

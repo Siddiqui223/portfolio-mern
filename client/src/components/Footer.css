@@ -1,61 +1,75 @@
-.footer {
-  border-top: 1px solid var(--border-color);
-  padding: 4rem 0 2rem;
-  background: var(--bg-secondary);
+.site-footer {
+  padding: 36px 0 44px;
+  border-top: 1px solid var(--line);
 }
 
-.footer-top {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 4rem;
-  margin-bottom: 4rem;
-}
-
-.footer-brand h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-.footer-brand p {
-  color: var(--text-secondary);
-  max-width: 300px;
-}
-
-.footer-links h4, .footer-contact h4 {
-  margin-bottom: 1.5rem;
-  font-size: 1rem;
-}
-
-.footer-links ul li {
-  margin-bottom: 0.75rem;
-}
-
-.footer-links a, .footer-contact a {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-}
-
-.footer-links a:hover, .footer-contact a:hover {
-  color: var(--text-primary);
-}
-
-.social-links {
+.footer-inner {
   display: flex;
-  gap: 1rem;
-  margin-top: 1rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+  flex-wrap: wrap;
 }
 
-.footer-bottom {
-  text-align: center;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  color: var(--text-muted);
-  font-size: 0.875rem;
+.footer-name {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--ink);
+  margin-bottom: 6px;
 }
 
-@media (max-width: 768px) {
-  .footer-top {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+.footer-meta {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+.footer-extras {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+.footer-link {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--ink);
+}
+
+.footer-copy {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-right {
+    text-align: left;
+  }
+
+  .footer-links {
+    justify-content: flex-start;
   }
 }
