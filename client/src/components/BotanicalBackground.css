@@ -352,23 +352,23 @@
 
 @media (max-width: 720px) {
   .botanical--tr {
-    width: clamp(170px, 44vw, 280px);
-    opacity: 0.82;
+    width: clamp(210px, 56vw, 330px);
+    opacity: 0.8;
   }
 
   .botanical--bl {
-    width: clamp(160px, 42vw, 265px);
-    opacity: 0.78;
+    width: clamp(200px, 54vw, 320px);
+    opacity: 0.8;
   }
 
   .botanical--tl {
-    width: clamp(88px, 24vw, 130px);
-    opacity: 0.8;
+    width: clamp(104px, 27vw, 155px);
+    opacity: 0.78;
   }
 
   .botanical--br {
-    width: clamp(82px, 22vw, 120px);
-    opacity: 0.8;
+    width: clamp(96px, 25vw, 145px);
+    opacity: 0.78;
   }
 
   .blossom--featured .botanical-petal {
@@ -382,13 +382,13 @@
 
 @media (max-width: 420px) {
   .botanical--tr {
-    width: 150px;
-    opacity: 0.7;
+    width: 205px;
+    opacity: 0.72;
   }
 
   .botanical--bl {
-    width: 140px;
-    opacity: 0.66;
+    width: 195px;
+    opacity: 0.7;
   }
 }
 
