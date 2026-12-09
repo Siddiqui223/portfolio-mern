@@ -1,0 +1,428 @@
+/* ------------------------------------------------------------------ */
+/* Botanical wallpaper layer                                          */
+/* ------------------------------------------------------------------ */
+
+.botanical-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      48vw 42vw at 100% 0%,
+      rgba(196, 183, 214, 0.16) 0%,
+      rgba(196, 183, 214, 0) 70%
+    ),
+    radial-gradient(
+      46vw 40vw at 0% 100%,
+      rgba(225, 201, 195, 0.15) 0%,
+      rgba(225, 201, 195, 0) 70%
+    ),
+    linear-gradient(180deg, #fcfaf5 0%, #faf7f0 55%, #f8f4ec 100%);
+}
+
+.botanical-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.botanical {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1 / 1;
+  height: auto;
+}
+
+.botanical--tr {
+  top: 0;
+  right: 0;
+  width: clamp(210px, 30vw, 480px);
+  opacity: 0.95;
+  -webkit-mask-image: radial-gradient(
+    115% 115% at 100% 0%,
+    #000 38%,
+    rgba(0, 0, 0, 0.55) 64%,
+    transparent 86%
+  );
+  mask-image: radial-gradient(
+    115% 115% at 100% 0%,
+    #000 38%,
+    rgba(0, 0, 0, 0.55) 64%,
+    transparent 86%
+  );
+}
+
+.botanical--bl {
+  bottom: 0;
+  left: 0;
+  width: clamp(200px, 29vw, 460px);
+  opacity: 0.95;
+  -webkit-mask-image: radial-gradient(
+    115% 115% at 0% 100%,
+    #000 38%,
+    rgba(0, 0, 0, 0.55) 64%,
+    transparent 86%
+  );
+  mask-image: radial-gradient(
+    115% 115% at 0% 100%,
+    #000 38%,
+    rgba(0, 0, 0, 0.55) 64%,
+    transparent 86%
+  );
+}
+
+.botanical--tl {
+  top: 34px;
+  left: 0;
+  width: clamp(120px, 15vw, 210px);
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(
+    120% 120% at 0% 0%,
+    #000 40%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(120% 120% at 0% 0%, #000 40%, transparent 82%);
+}
+
+.botanical--br {
+  bottom: 0;
+  right: 0;
+  width: clamp(110px, 14vw, 190px);
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(
+    120% 120% at 100% 100%,
+    #000 40%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    120% 120% at 100% 100%,
+    #000 40%,
+    transparent 82%
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Branches: drawn on with a dash-offset stroke animation              */
+/* ------------------------------------------------------------------ */
+
+.branch {
+  fill: none;
+  stroke: #a89f93;
+  stroke-width: 1.05;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.65;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: branch-grow;
+  animation-timing-function: cubic-bezier(0.42, 0.05, 0.3, 0.96);
+  animation-fill-mode: both;
+}
+
+@keyframes branch-grow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Leaves: soft unfurling, then a barely visible sway                  */
+/* ------------------------------------------------------------------ */
+
+.botanical-leaf {
+  transform-box: fill-box;
+}
+
+.botanical-leaf--sage {
+  fill: url(#botanical-leaf-sage);
+}
+
+.botanical-leaf--grey {
+  fill: url(#botanical-leaf-grey);
+}
+
+.leaf-grow {
+  opacity: 0;
+  transform: scale(0.25);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation-name: leaf-grow;
+  animation-duration: 1.15s;
+  animation-timing-function: cubic-bezier(0.25, 0.8, 0.35, 1);
+  animation-fill-mode: both;
+}
+
+@keyframes leaf-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.leaf-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation-name: leaf-sway;
+  animation-duration: 11s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.leaf-sway--still {
+  animation: none;
+}
+
+@keyframes leaf-sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.8deg);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Buds                                                                */
+/* ------------------------------------------------------------------ */
+
+.botanical-bud {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: scale(0.35);
+  animation-name: bud-open;
+  animation-duration: 1.6s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+.botanical-bud--sage {
+  fill: #9aab91;
+  fill-opacity: 0.55;
+}
+
+.botanical-bud--grey {
+  fill: #b3afa7;
+  fill-opacity: 0.5;
+}
+
+.botanical-bud--pink {
+  fill: #d9b3ae;
+  fill-opacity: 0.55;
+}
+
+.botanical-bud--lavender {
+  fill: #b3a4c6;
+  fill-opacity: 0.5;
+}
+
+@keyframes bud-open {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Blossoms                                                            */
+/* ------------------------------------------------------------------ */
+
+.blossom {
+  opacity: 0;
+  filter: drop-shadow(0 3px 4px rgba(122, 106, 112, 0.1));
+  transform: scale(0.2) rotate(-8deg);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: blossom-bloom;
+  animation-duration: 2.8s;
+  animation-timing-function: cubic-bezier(0.3, 0.06, 0.25, 1);
+  animation-fill-mode: both;
+}
+
+@keyframes blossom-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.18) rotate(-10deg);
+  }
+  45% {
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.035) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.blossom-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 62%;
+  animation-name: blossom-sway;
+  animation-duration: 16s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes blossom-sway {
+  from {
+    transform: rotate(-0.7deg);
+  }
+  to {
+    transform: rotate(0.8deg) translateY(-0.6px);
+  }
+}
+
+.botanical-petal {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.botanical-petal--lavender {
+  fill: url(#botanical-lavender);
+}
+
+.botanical-petal--pink {
+  fill: url(#botanical-pink);
+}
+
+.botanical-petal--blush {
+  fill: url(#botanical-blush);
+}
+
+.botanical-petal--grey {
+  fill: url(#botanical-grey);
+}
+
+/* Only a few blossoms breathe, so the page stays calm and light. */
+.blossom--featured .botanical-petal {
+  animation: petal-breathe 13s ease-in-out infinite alternate;
+}
+
+@keyframes petal-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+.blossom-heart {
+  fill: #b7a893;
+  fill-opacity: 0.6;
+}
+
+.blossom-wash--lavender {
+  fill: url(#botanical-wash-lavender);
+}
+
+.blossom-wash--pink {
+  fill: url(#botanical-wash-pink);
+}
+
+.blossom-wash--blush {
+  fill: url(#botanical-wash-blush);
+}
+
+.blossom-wash--grey {
+  fill: url(#botanical-wash-grey);
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion, mobile and print preferences                               */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 720px) {
+  .botanical--tr {
+    width: clamp(170px, 44vw, 280px);
+    opacity: 0.82;
+  }
+
+  .botanical--bl {
+    width: clamp(160px, 42vw, 265px);
+    opacity: 0.78;
+  }
+
+  .botanical--tl {
+    width: clamp(88px, 24vw, 130px);
+    opacity: 0.8;
+  }
+
+  .botanical--br {
+    width: clamp(82px, 22vw, 120px);
+    opacity: 0.8;
+  }
+
+  .blossom--featured .botanical-petal {
+    animation: none;
+  }
+
+  .blossom {
+    filter: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .botanical--tr {
+    width: 150px;
+    opacity: 0.7;
+  }
+
+  .botanical--bl {
+    width: 140px;
+    opacity: 0.66;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .branch,
+  .leaf-grow,
+  .leaf-sway,
+  .botanical-bud,
+  .blossom,
+  .blossom-sway,
+  .botanical-petal {
+    animation: none !important;
+  }
+
+  .branch {
+    stroke-dashoffset: 0;
+  }
+
+  .leaf-grow,
+  .botanical-bud,
+  .blossom {
+    opacity: 1;
+    transform: none;
+  }
+
+  .leaf-sway,
+  .blossom-sway,
+  .botanical-petal {
+    transform: none;
+  }
+}
+
+@media print {
+  .botanical-background {
+    display: none;
+  }
+}

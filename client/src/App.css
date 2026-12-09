@@ -1,6 +1,6 @@
 :root {
-  --bg: #FAFAF7;
-  --bg-alt: #F2F1EC;
+  --bg: #fbf8f1;
+  --bg-alt: #f4f0e7;
   --ink: #1c1c1a;
   --ink-muted: #5f5f5a;
   --ink-soft: #7a7a74;
@@ -19,6 +19,14 @@ html {
 .App {
   min-height: 100vh;
   background: var(--bg);
+  position: relative;
+}
+
+/* Keep every piece of content above the fixed botanical wallpaper. */
+.App > main,
+.App > .site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 main {
