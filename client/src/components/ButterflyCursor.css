@@ -1,0 +1,149 @@
+/* ------------------------------------------------------------------ */
+/* Butterfly cursor                                                    */
+/* ------------------------------------------------------------------ */
+
+.butterfly-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  will-change: transform;
+}
+
+.butterfly-cursor.is-visible {
+  opacity: 1;
+}
+
+.butterfly-cursor__inner {
+  transform: translate(-50%, -50%) rotate(var(--butterfly-tilt, 0deg));
+}
+
+.butterfly-cursor__svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 3px 5px rgba(122, 106, 112, 0.16));
+  animation: butterfly-bob 4.4s ease-in-out infinite;
+}
+
+/* Wings flap gently around the body. */
+.butterfly-wing {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: butterfly-flap 1.5s ease-in-out infinite alternate;
+}
+
+/* On click the wings fold in for a moment, then open again. */
+.butterfly-wing-press {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 150ms cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+
+.butterfly-cursor.is-pressed .butterfly-wing-press {
+  transform: scaleX(0.42);
+  transition-duration: 110ms;
+  transition-timing-function: ease-out;
+}
+
+.butterfly-wing__upper {
+  fill: url(#butterfly-wing-upper);
+  stroke: rgba(150, 137, 160, 0.32);
+  stroke-width: 0.6;
+}
+
+.butterfly-wing__lower {
+  fill: url(#butterfly-wing-lower);
+  stroke: rgba(150, 137, 160, 0.28);
+  stroke-width: 0.55;
+}
+
+.butterfly-wing__spot {
+  fill: #efe3b8;
+  fill-opacity: 0.6;
+}
+
+.butterfly-halo {
+  opacity: 0.5;
+}
+
+.butterfly-body {
+  filter: drop-shadow(0 1px 1px rgba(70, 62, 55, 0.18));
+}
+
+.butterfly-antenna {
+  fill: none;
+  stroke: #7c7466;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.butterfly-head {
+  fill: #857b6c;
+}
+
+.butterfly-thorax {
+  fill: #7c7466;
+}
+
+.butterfly-abdomen {
+  fill: #8d8475;
+  fill-opacity: 0.9;
+}
+
+@keyframes butterfly-flap {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.74);
+  }
+}
+
+@keyframes butterfly-bob {
+  0%,
+  100% {
+    transform: translateY(-1.2px);
+  }
+  50% {
+    transform: translateY(1.4px);
+  }
+}
+
+/* Only replace the native cursor on devices that really have one. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-butterfly-cursor,
+  html.has-butterfly-cursor * {
+    cursor: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .butterfly-cursor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .butterfly-cursor__svg,
+  .butterfly-wing {
+    animation: none;
+  }
+
+  .butterfly-wing-press {
+    transition: none;
+  }
+
+  .butterfly-cursor {
+    transition: none;
+  }
+}
+
+@media print {
+  .butterfly-cursor {
+    display: none;
+  }
+}

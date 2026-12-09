@@ -1,6 +1,7 @@
 import React from 'react';
 import './App.css';
 import BotanicalBackground from './components/BotanicalBackground';
+import ButterflyCursor from './components/ButterflyCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
@@ -12,6 +13,7 @@ function App() {
   return (
     <div className="App">
       <BotanicalBackground />
+      <ButterflyCursor />
       <Navbar />
       <main>
         <Hero />
