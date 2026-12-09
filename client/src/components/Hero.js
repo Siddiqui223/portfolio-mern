@@ -1,5 +1,6 @@
 import React from 'react';
 import './Hero.css';
+import { EMAIL_LINK } from '../utils/contact';
 
 const Hero = () => {
   return (
@@ -47,7 +48,9 @@ const Hero = () => {
           </a>
           <a
             className="hero-link"
-            href="mailto:saima.sidd223@gmail.com"
+            href={EMAIL_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Email
             <span className="hero-link-arrow" aria-hidden="true"> &#8599;</span>

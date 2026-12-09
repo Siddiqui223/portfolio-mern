@@ -2,6 +2,7 @@ import React from 'react';
 import './Footer.css';
 import VisitorCount from './VisitorCount';
 import MusicToggle from './MusicToggle';
+import { EMAIL_LINK } from '../utils/contact';
 
 const Footer = () => {
   return (
@@ -43,7 +44,9 @@ const Footer = () => {
               X
             </a>
             <a
-              href="mailto:saima.sidd223@gmail.com"
+              href={EMAIL_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
               className="footer-link"
             >
               Email

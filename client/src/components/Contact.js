@@ -1,5 +1,6 @@
 import React from 'react';
 import './Contact.css';
+import { EMAIL_LINK } from '../utils/contact';
 
 const Contact = () => {
   return (
@@ -16,7 +17,12 @@ const Contact = () => {
             &mdash; my inbox is open.
           </p>
 
-          <a className="contact-email" href="mailto:saima.sidd223@gmail.com">
+          <a
+            className="contact-email"
+            href={EMAIL_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             saima.sidd223@gmail.com
           </a>
 
